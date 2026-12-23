@@ -7,6 +7,13 @@ import { CompaniesPage } from '../pages/CompaniesPage';
 import { FacilitiesPage } from '../pages/FacilitiesPage';
 import { ParkingAreasPage } from '../pages/ParkingAreaPage'
 import { SettingsPage } from '../pages/SettingsPage';
+import { ParkingSystemsPage } from '../pages/ParkingSystemsPage';
+import { ParkingTicketsPage } from '../pages/ParkingTicketsPage'
+import { PaymentsPage } from '../pages/PaymentsPage';
+import { ActivityLogsPage } from '../pages/ActivityLogsPage';
+import { SubscribersPage } from '../pages/SubscribersPage';
+import { UsersPage } from '../pages/UsersPage';
+
 import { ADMIN } from '../data/credentials';
 
 /**
@@ -25,6 +32,13 @@ export type PageFixtures = {
   facilitiesPage: FacilitiesPage;
   parkingAreasPage: ParkingAreasPage;
   settingsPage: SettingsPage;
+  parkingSystemsPage: ParkingSystemsPage;
+  parkingTicketsPage: ParkingTicketsPage;
+  paymentsPage: PaymentsPage;
+  activityLogsPage: ActivityLogsPage;
+  subscribersPage: SubscribersPage;
+  usersPage: UsersPage;
+
 };
 
 export type AuthFixtures = {
@@ -54,6 +68,25 @@ export const test = base.extend<PageFixtures & AuthFixtures>({
   settingsPage: async ({ page }, use) => {
     await use(new SettingsPage(page));
   },
+    parkingSystemsPage: async ({ page }, use) => {
+    await use(new ParkingSystemsPage(page));
+  },
+  parkingTicketsPage: async ({ page }, use) => {
+    await use(new ParkingTicketsPage(page));
+  },
+  paymentsPage: async ({ page }, use) => {
+    await use(new PaymentsPage(page));
+  },
+  activityLogsPage: async ({ page }, use) => {
+    await use(new ActivityLogsPage(page));
+  },
+  subscribersPage: async ({ page }, use) => {
+    await use(new SubscribersPage(page));
+  },
+  usersPage: async ({ page }, use) => {
+    await use(new UsersPage(page));
+  },
+
 
   /**
    * Per-test isolation means each test gets a fresh context, so every spec

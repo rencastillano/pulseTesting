@@ -48,12 +48,45 @@ export type SettingInput = {
   description: string;
 };
 
+export type ParkingSystemInput = {
+  name: string;
+  code: string;
+  /** Label typed into the Generate New Token dialog. */
+  tokenLabel: string;
+};
+
+export type ActivityLogFilter = {
+  date: string;
+  userId: string;
+  facilityName: string;
+  searchTerm: string;
+  
+};
+
+export type UserEditInput = {
+  companyId: string;
+  parkingSystemId: string;
+};
+
+
 type TestData = {
   company: CompanyInput;
   facility: FacilityInput;
   parkingArea: ParkingAreaInput;
   setting: SettingInput;
+  parkingSystem: ParkingSystemInput;
+  parkingTicket: { plateNumber: string };
+  payment: { reference: string };
+  activityLog: ActivityLogFilter;
+  subscriber: { name: string; searchTerm: string };
+  user: {
+    name: string;
+    searchTerm: string;
+    companyId: string;
+    parkingSystemId: string;
+  };
 };
+
 
 export const TEST_DATA: TestData = {
   company: {
@@ -84,4 +117,34 @@ export const TEST_DATA: TestData = {
     value: 'test12345test',
     description: 'for testing only',
   },
+    parkingSystem: {
+    name: 'Test Parking System',
+    code: 'TPS1',
+    tokenLabel: 'Test Token',
+  },
+  parkingTicket: {
+    plateNumber: '279XXT',
+  },
+  payment: {
+    reference: '279XXT',
+  },
+   activityLog: {
+    date: '2026-12-22',
+    userId: '1',
+    facilityName: 'SM Nuvali',
+    searchTerm: 'CREATE',
+  },
+
+
+  subscriber: {
+    name: 'Renier Jimenez',
+    searchTerm: 'Renier',
+  },
+  user: {
+    name: 'Renier',
+    searchTerm: 'Renier',
+    companyId: '2',
+    parkingSystemId: '1',
+  },
+
 };
